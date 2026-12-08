@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Os 33 Graus do Rito Adonhiramita — Mapas Visuais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110c; --bg2:#1c1811; --card:#201b13; --card2:#282118;
+  --ink:#f3ead6; --muted:#cbbfa3; --faint:#9a8c6f;
+  --gold:#c9a86a; --gold2:#e8cf8f; --line:#3d3423;
+  --c1:#c9a86a; --c2:#8fb0d8; --c3:#d99a8a; --c4:#8fc48a; --c5:#b39ddb; --c6:#e8a85c;
+  --bottom-padding:76px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4eee0; --bg2:#efe6d0; --card:#fffaf0; --card2:#f7efdb; --ink:#211a0f; --muted:#5c4f35; --faint:#7a6c4e; --line:#ddd0af; --c2:#3f6ea8; --c3:#a34a3a; --c4:#3f7a3a; --c5:#6a4fa3; --c6:#a35f14; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Crimson Pro",Georgia,serif;font-size:19px;line-height:1.55;padding-bottom:var(--bottom-padding);overflow-x:hidden}
+.sans{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.02em;line-height:1.08;margin:0}
+a{color:var(--gold)} button,[role="button"]{min-height:44px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+img,svg{max-width:100%}
+/* reveal — subtle, only when JS+motion allowed */
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(16px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+@media (prefers-reduced-motion: reduce){ .js .reveal{opacity:1;transform:none} *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 50% -10%, #3a2f18 0%, transparent 60%),linear-gradient(180deg,#0f0d09,#1a160f);color:#f3ead6;border-bottom:1px solid #3d3423}
+.hero-inner{padding:48px 0 36px;text-align:center}
+.eyebrow{font-family:Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#c9a86a;font-weight:600}
+.hero h1{font-size:clamp(32px,6vw,62px);margin:14px auto 12px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{max-width:720px;margin:0 auto;color:#d8cbae;font-size:clamp(18px,2.6vw,21px)}
+.symbols{display:flex;justify-content:center;gap:18px;margin:22px 0 4px}
+.symbols svg{width:52px;height:52px;animation:floaty 5s ease-in-out infinite}
+.symbols svg:nth-child(2){animation-delay:-1.6s}.symbols svg:nth-child(3){animation-delay:-3.2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:26px auto 0}
+.counter{background:rgba(255,255,255,.05);border:1px solid #4a3f27;border-radius:16px;padding:14px 8px}
+.counter b{display:block;font-family:Cinzel,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2);line-height:1}
+.counter span{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#cbbfa3}
+.cta{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border-radius:999px;padding:13px 22px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;border:1px solid var(--gold);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.btn-gold{background:var(--gold);color:#171207}.btn-ghost{background:transparent;color:#f3ead6;border-color:#6b5d3a}
+/* hero staircase infographic */
+.hero-stairs{max-width:760px;margin:28px auto 0;background:rgba(255,255,255,.03);border:1px solid #4a3f27;border-radius:18px;padding:18px;text-align:left}
+.hero-stairs h2{font-size:15px;color:#e8cf8f;text-align:center;margin-bottom:14px}
+.hstep{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:Inter,sans-serif;font-size:12px;color:#d8cbae}
+.hstep .bar{height:26px;border-radius:7px;display:flex;align-items:center;padding:0 10px;color:#171207;font-weight:800;font-size:12px;min-width:44px;transition:width 1s ease}
+.hstep .lbl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* SECTIONS */
+section{padding:48px 0}
+.sec-head{max-width:760px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(25px,4vw,38px);margin-bottom:10px}
+.sec-head p{color:var(--muted);margin:0}
+.kicker{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+/* INFOGRAPHIC */
+.info-grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:stretch}
+@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{font-size:18px;margin-bottom:6px}.panel p.sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.donut{width:min(240px,70vw);height:auto}
+.donut .seg{fill:none;stroke-width:26;transition:stroke-dasharray 1.1s ease}
+.donut-center{font-family:Cinzel,serif;font-weight:800;fill:var(--ink)}
+.donut-sub{font-family:Inter,sans-serif;fill:var(--muted)}
+.legend{display:grid;gap:8px;width:100%}
+.legend div{display:flex;align-items:center;gap:9px;font-family:Inter,sans-serif;font-size:13px}
+.dot{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto}
+.ibar-row{display:grid;grid-template-columns:118px 1fr 64px;gap:10px;align-items:center;margin-top:14px;font-family:Inter,sans-serif;font-size:13px}
+.ibar-track{height:20px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.ibar-fill{height:100%;width:0;border-radius:999px;transition:width 1.1s ease}
+.ibar-row .val{text-align:right;font-weight:700}
+.pyramid{display:grid;gap:8px;margin-top:4px}
+.pyr{margin:0 auto;text-align:center;border-radius:12px;padding:12px 10px;color:#171207;width:100%}
+.pyr b{font-family:Cinzel,serif;display:block;font-size:16px}.pyr span{font-family:Inter,sans-serif;font-size:12px;font-weight:600}
+/* PANORAMA STAIRS */
+.stairs{display:grid;gap:10px}
+.stair{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;width:100%;color:var(--ink);font:inherit}
+.stair:hover{border-color:var(--gold)}
+.stair .range{font-family:Cinzel,serif;font-weight:700;font-size:21px}
+.stair h3{font-size:17px;margin-bottom:3px}.stair p{margin:0;color:var(--muted);font-size:15px}
+.stair .meter{height:7px;background:var(--card2);border-radius:99px;margin-top:9px;overflow:hidden}
+.stair .meter i{display:block;height:100%;width:0;transition:width 1s ease}
+.pill{font-family:Inter,sans-serif;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);text-align:center}
+/* BLOCKS */
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.blocks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.blocks{grid-template-columns:1fr}}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.block .num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#171207;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;margin-bottom:12px}
+.block h3{font-size:17px;margin-bottom:6px}.block p{margin:0;color:var(--muted);font-size:16px}
+/* CONTROLS */
+.controls{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
+.controls-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.search{flex:1;min-width:min(100%,240px)}
+.search input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;min-height:48px;margin-top:6px}
+.ringbox{display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-size:13px}
+.ringbox svg{width:52px;height:52px;transform:rotate(-90deg)}
+.ringbox circle{fill:none;stroke-width:6}
+.ring-bg{stroke:var(--line)} .ring-fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed="true"]{background:var(--gold);color:#171207;border-color:var(--gold)}
+.pbar{height:8px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s ease}
+/* GRID CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);display:flex;flex-direction:column;gap:9px;font:inherit;position:relative;overflow:hidden;width:100%}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--cc,var(--gold))}
+.card:hover{border-color:var(--gold)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gnum{font-family:Cinzel,serif;font-size:34px;font-weight:800;line-height:1}
+.gbody{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;text-align:right}
+.card h3{font-size:19px;line-height:1.2}.card p{margin:0;color:var(--muted);font-size:16px;flex:1}
+.card .concept{font-family:Inter,sans-serif;font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;align-self:flex-start}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-family:Inter,sans-serif;font-size:13px;gap:8px;flex-wrap:wrap}
+.done{color:#7fb069;font-weight:700}.open{color:var(--gold);font-weight:700}
+/* DETAIL SHEET */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg2);color:var(--ink);width:min(920px,100%);max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;border:1px solid var(--line);padding:10px 22px calc(22px + max(env(safe-area-inset-bottom,0px),0px))}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:22px;padding:26px}}
+.handle{width:44px;height:5px;border-radius:99px;background:var(--line);margin:4px auto 16px}
+@media(min-width:700px){.handle{display:none}}
+.sheet-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.mindmap{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.mindmap{grid-template-columns:1fr}}
+.center{grid-column:1/-1;text-align:center;background:var(--gold);color:#171207;border-radius:16px;padding:18px}
+.center h3{font-size:21px}.center p{margin:4px 0 0;opacity:.85}
+.branch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.branch h4{margin:0 0 6px;font-family:Inter,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.branch p{margin:0;color:var(--muted);font-size:16px}
+.mark{width:100%;border-radius:999px;padding:14px;border:1px solid var(--gold);background:transparent;color:var(--ink);font-family:Inter,sans-serif;font-weight:700}
+.mark.done{background:var(--gold);color:#171207}
+.navrow{display:flex;gap:10px;margin-top:10px}
+.navrow button{flex:1;border-radius:999px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:Inter,sans-serif;font-weight:600}
+/* TIMELINE */
+.timeline{display:grid;border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
+.tl{position:relative;padding:0 0 22px}.tl::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg)}
+.tl b{font-family:Cinzel,serif}.tl p{margin:4px 0 0;color:var(--muted)}
+.tl .yr{display:inline-block;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;margin-bottom:6px}
+/* COMPARE — table on desktop, stacked cards on mobile */
+.compare{width:100%;border-collapse:collapse;font-size:16px}
+.compare th,.compare td{padding:14px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.compare th{font-family:Inter,sans-serif;font-size:13px;background:var(--card2)}
+@media(max-width:640px){
+  .compare,.compare tbody,.compare tr,.compare td{display:block;width:100%}
+  .compare tr:first-child{display:none}
+  .compare tr{margin-bottom:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .compare td{border:0;border-bottom:1px solid var(--line)}
+  .compare td:last-child{border-bottom:0}
+  .compare td::before{content:attr(data-l);display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+}
+/* GIT */
+.git-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.git-grid{grid-template-columns:1fr}}
+.gstep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.gstep h3{font-size:16px;margin-bottom:6px}.gstep p{margin:0;color:var(--muted);font-size:15px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#0f0d09;color:#e8cf8f;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.git-input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;min-height:48px;margin-top:8px}
+.copyrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
+summary{font-family:Cinzel,serif;font-weight:700;padding:12px 0;cursor:pointer;min-height:44px}
+details p{color:var(--muted)}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted);font-size:16px}
+footer{padding:36px 0 20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+/* floating progress — mobile first, safe-area aware */
+.floatbar{position:fixed;left:12px;right:12px;bottom:max(env(safe-area-inset-bottom,0px),12px);z-index:40;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:9px 9px 9px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Inter,sans-serif;font-size:13px}
+.floatbar .track{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.floatbar .track i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s ease}
+.floatbar a{background:var(--gold);color:#171207;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 14px;white-space:nowrap}
+@media(min-width:900px){.floatbar{left:auto;right:24px;width:420px}}
+@media(max-width:640px){
+  .wrap{padding:0 16px} section{padding:38px 0} .hero-inner{padding:36px 0 30px}
+  .counters{grid-template-columns:1fr 1fr}
+  .cta .btn{flex:1}
+  .stair{grid-template-columns:1fr;gap:8px;padding:16px}
+  .stair .range{font-size:19px}
+  .pill{justify-self:start}
+  .ibar-row{grid-template-columns:92px 1fr 52px}
+  .controls-row{align-items:stretch}
+  .ringbox{margin:0 auto}
+  .chip{font-size:12px;padding:9px 11px}
+  .hstep .lbl{display:none}
+  .card{padding:16px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Rito Adonhiramita · Mapas Visuais</div>
+    <div class="symbols" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#c9a86a" stroke-width="3"><circle cx="50" cy="50" r="42"/><path d="M50 18v64M22 62h56"/></svg>
+      <svg viewBox="0 0 100 100" fill="none" stroke="#e8cf8f" stroke-width="3"><path d="M20 78 L50 18 L80 78 M32 52 H68"/><path d="M18 78 H82"/></svg>
+      <svg viewBox="0 0 100 100" fill="none" stroke="#c9a86a" stroke-width="3"><path d="M28 20v60M72 20v60M20 28h60M20 72h60"/></svg>
+    </div>
+    <h1>Os 33 Graus do <em>Rito Adonhiramita</em> explicados em mapas visuais</h1>
+    <p class="lead">Do Aprendiz ao Patriarca Inspetor Geral: entenda o que cada grau representa, onde ele fica na jornada, seus símbolos públicos, sua filosofia — e o que ele ensina para a vida real. Sem precisar ser maçom.</p>
+    <div class="counters" aria-label="Números do material">
+      <div class="counter"><b data-count="33">0</b><span>graus mapeados</span></div>
+      <div class="counter"><b data-count="6">0</b><span>corpos</span></div>
+      <div class="counter"><b data-count="245">0</b><span>anos desde 1781</span></div>
+      <div class="counter"><b data-count="6">0</b><span>blocos por mapa</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="#graus">Ver os 33 mapas ↓</a>
+      <a class="btn btn-ghost" href="#infografico">Ver infográfico</a>
+    </div>
+    <div class="hero-stairs" aria-label="Infográfico rápido: quantos graus tem cada corpo">
+      <h2>A ESCADA EM 6 CORPOS — LARGURA PROPORCIONAL AOS GRAUS</h2>
+      <div id="heroStairs"></div>
+    </div>
+    <p class="sans" style="font-size:13px;color:#9a8c6f;margin-top:14px">Material educativo com informações públicas, históricas e bibliográficas. Não revela rituais, senhas ou cerimônias reservadas.</p>
+  </div>
+</header>
+
+<main>
+<section id="infografico"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Infográfico</div><h2>Os 33 graus em números</h2><p>Onde a jornada concentra mais tempo? Os Graus Inefáveis (4–14) são o maior bloco, seguidos pelo Conselho Kadosch (22–30). Toque em um corpo no gráfico para filtrar os mapas.</p></div>
+  <div class="info-grid">
+    <div class="panel reveal">
+      <h3>Distribuição por corpo</h3><p class="sub">Cada fatia é um corpo da escada.</p>
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="Gráfico de rosca com a distribuição dos 33 graus por corpo" id="donut"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="panel reveal">
+        <h3>Quantos graus em cada corpo?</h3><p class="sub">Barras proporcionais — o maior corpo tem 11 graus.</p>
+        <div id="ibars"></div>
+      </div>
+      <div class="panel reveal">
+        <h3>A pirâmide da jornada</h3><p class="sub">Da base larga ao topo: poucos chegam à função de guardar o todo.</p>
+        <div class="pyramid" id="pyramid"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="panorama" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Mapa panorâmico</div><h2>Como os 33 graus se organizam</h2><p>O Adonhiramita não é uma lista solta. É uma escada em corpos: você conclui um corpo para entrar no seguinte. Estrutura atual no Brasil — ECMA e SCAB. A barra em cada degrau mostra seu progresso de estudo naquele corpo. Toque em um degrau para filtrar.</p></div>
+  <div class="stairs" id="stairs"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Como ler cada mapa</div><h2>Todos os 33 mapas têm a mesma estrutura</h2><p>Toque em qualquer grau abaixo e o mapa abre com estes seis blocos.</p></div>
+  <div class="blocks">
+    <div class="block reveal"><div class="num">1</div><h3>O que o grau representa</h3><p>A ideia central do grau, em uma frase simples.</p></div>
+    <div class="block reveal"><div class="num">2</div><h3>Posição na jornada</h3><p>A que corpo e classe ele pertence e o que muda nessa etapa.</p></div>
+    <div class="block reveal"><div class="num">3</div><h3>Símbolos públicos</h3><p>Símbolos já descritos em literatura pública e seu significado.</p></div>
+    <div class="block reveal"><div class="num">4</div><h3>Filosofia e ensinamentos</h3><p>A virtude ou dilema moral que o grau trabalha.</p></div>
+    <div class="block reveal"><div class="num">5</div><h3>Conceito-chave</h3><p>O conceito que você precisa guardar daquele grau.</p></div>
+    <div class="block reveal"><div class="num">6</div><h3>Para a vida real</h3><p>Como aquele ensinamento se aplica fora do templo.</p></div>
+  </div>
+</div></section>
+
+<div class="controls" id="graus"><div class="wrap">
+  <div class="controls-row">
+    <label class="search"><span class="sans" style="font-size:12px;font-weight:700;letter-spacing:.12em">BUSCAR GRAU</span><input id="q" type="search" placeholder="Ex.: Kadosh, Rosacruz, Noaquita, 18…" autocomplete="off"></label>
+    <div class="ringbox" aria-label="Seu progresso de estudo">
+      <svg viewBox="0 0 52 52"><circle class="ring-bg" cx="26" cy="26" r="21"></circle><circle class="ring-fg" id="ringFg" cx="26" cy="26" r="21" stroke-dasharray="131.9" stroke-dashoffset="131.9"></circle></svg>
+      <div><b id="progress" style="font-size:15px">0 de 33 estudados</b><br><span style="color:var(--muted)" id="progressPct">0% da jornada</span></div>
+    </div>
+  </div>
+  <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<section style="padding-top:16px"><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p id="empty" style="display:none;color:var(--muted);text-align:center;padding:30px">Nenhum grau encontrado. Tente outro termo ou limpe o filtro.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">História · Infográfico</div><h2>De 12 para 33 graus</h2><p>Quase 250 anos separam os primeiros catecismos da estrutura atual brasileira.</p></div>
+  <div class="timeline">
+    <div class="tl reveal"><span class="yr">1738–1740</span><br><b>Travenol</b><p>Louis Antoine Travenol publica os primeiros catecismos que estão na base do rito, ainda centrado nos graus simbólicos.</p></div>
+    <div class="tl reveal"><span class="yr">1762–1765</span><br><b>Barão de Tschoudy</b><p>Théodore-Henri de Tschoudy aproxima o sistema do filosofismo e do Rito de Perfeição, ampliando o conteúdo simbólico.</p></div>
+    <div class="tl reveal"><span class="yr">1781–1782</span><br><b>Saint-Victor</b><p>Louis Guillemain de Saint-Victor publica o <i>Recueil Précieux de la Maçonnerie Adonhiramite</i> e organiza o rito em 12 graus. É o marco fundador — o nome vem de Adonhiram, mestre construtor ligado à lenda do Templo.</p></div>
+    <div class="tl reveal"><span class="yr">1973</span><br><b>Reorganização no Brasil</b><p>O Muito Poderoso e Sublime Grande Capítulo dos Cavaleiros Noaquitas reorganiza o rito em 33 graus, na estrutura de sete classes usada até hoje no Brasil.</p></div>
+    <div class="tl reveal"><span class="yr">Hoje</span><br><b>ECMA e SCAB</b><p>No Brasil, os Altos Graus (4 ao 33) são administrados por potências filosóficas próprias do rito, distintas das Lojas Simbólicas (1 ao 3).</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Não confunda</div><h2>Adonhiramita ≠ Rito Escocês Antigo e Aceito</h2><p>Os dois têm 33 graus e nomes parecidos — mas são ritos diferentes, com história, ênfases e graus 31–33 próprios. No celular, a tabela vira cartões empilhados.</p></div>
+  <table class="compare"><tr><th></th><th>Rito Adonhiramita</th><th>Rito Escocês Antigo e Aceito</th></tr>
+  <tr><td data-l="Tema"><b>Grau 33</b></td><td data-l="Adonhiramita">Patriarca Inspetor Geral</td><td data-l="R. Escocês A. e A.">Soberano Grande Inspetor Geral</td></tr>
+  <tr><td data-l="Tema"><b>Graus 31–32</b></td><td data-l="Adonhiramita">Grande Preceptor (31) e Prelado Corregedor e Ouvidor Geral (32) — ensinar, corrigir e ouvir</td><td data-l="R. Escocês A. e A.">Grande Inspetor Inquisidor (31) e Príncipe do Real Segredo (32)</td></tr>
+  <tr><td data-l="Tema"><b>Corpo 19–21</b></td><td data-l="Adonhiramita">Capítulo próprio dos Cavaleiros Noaquitas — marca registrada do rito</td><td data-l="R. Escocês A. e A.">Esses graus ficam dentro do Conselho Kadosch</td></tr>
+  <tr><td data-l="Tema"><b>Origem</b></td><td data-l="Adonhiramita">Saint-Victor, 1781, a partir de Travenol e Tschoudy</td><td data-l="R. Escocês A. e A.">Constituições de 1786 e Supremo Conselho de Charleston, 1801</td></tr>
+  </table>
+</div></section>
+
+<section style="padding-top:0" id="git"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Publicar no seu Git</div><h2>Leve esta página para o seu repositório</h2><p>A página é um único <b>index.html</b> autossuficiente — perfeita para GitHub Pages, GitLab Pages ou qualquer hospedagem estática. Baixe o arquivo, gere os comandos com a URL do seu repositório e publique.</p></div>
+  <div class="git-grid">
+    <div class="gstep reveal"><h3>1 · Baixe o arquivo</h3><p>Salve o <b>index.html</b> desta página no seu computador.</p><div class="copyrow"><button class="btn btn-gold" id="dlBtn" type="button">⬇ Baixar index.html</button></div></div>
+    <div class="gstep reveal"><h3>2 · Crie o repositório</h3><p>No GitHub: <b>New repository</b> → nome (ex.: <i>os-33-graus-adonhiramita</i>) → público → Create. Depois copie a URL HTTPS dele aqui:</p><input class="git-input sans" id="repoUrl" type="url" placeholder="https://github.com/seu-usuario/os-33-graus-adonhiramita.git" aria-label="URL do seu repositório Git"></div>
+    <div class="gstep reveal"><h3>3 · Envie com Git</h3><p>Dentro da pasta onde está o index.html, rode:</p><pre id="gitCmds">git init
+git add index.html
+git commit -m "Os 33 Graus do Rito Adonhiramita — mapas visuais"
+git branch -M main
+git remote add origin https://github.com/seu-usuario/os-33-graus-adonhiramita.git
+git push -u origin main</pre><div class="copyrow"><button class="btn btn-gold" id="copyGit" type="button">Copiar comandos</button><span class="sans" id="copyMsg" style="font-size:13px;color:var(--muted);align-self:center"></span></div></div>
+    <div class="gstep reveal"><h3>4 · Ative o GitHub Pages</h3><p>No repositório: <b>Settings → Pages → Source: Deploy from a branch → main / (root) → Save</b>. Em cerca de 1 minuto sua página fica no ar em <i>seu-usuario.github.io/os-33-graus-adonhiramita</i>. Para atualizar depois, basta repetir <b>git add · commit · push</b>.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Perguntas frequentes</h2></div>
+  <details><summary>Preciso ser maçom para entender este material?</summary><p>Não. Ele foi feito para curiosos e estudantes, só com informações públicas. Quem é maçom de outro rito também usa os mapas para comparar estruturas.</p></details>
+  <details><summary>Todos os ritos têm 33 graus?</summary><p>Não. O número 33 é do Adonhiramita (na reorganização brasileira de 1973) e do Rito Escocês Antigo e Aceito. Outros ritos têm quantidades diferentes — o Rito de York, por exemplo, organiza-se de outra forma.</p></details>
+  <details><summary>Este material revela segredos ou ensina rituais?</summary><p>Não. Não há senhas, toques, sinais nem textos rituais reservados. O foco é história, estrutura, símbolos já publicados e filosofia.</p></details>
+  <details><summary>Qual a diferença entre grau iniciático e por comunicação?</summary><p>Na estrutura brasileira, alguns graus são conferidos por iniciação completa e outros “por comunicação” — o conteúdo é transmitido de forma resumida, porque a jornada se concentra nos graus iniciáticos de cada corpo (como 4, 7, 12, 14, 15, 18, 21, 22, 29 e 30).</p></details>
+  <details><summary>Preciso estudar na ordem?</summary><p>Para compreender, sim: cada corpo pressupõe o anterior. Comece pelo panorama, depois percorra os corpos na sequência 1–3, 4–14, 15–18, 19–21, 22–30 e 31–33.</p></details>
+  <div class="note" style="margin-top:18px"><strong>Fontes públicas consultadas:</strong> verbete “Rito Adonhiramita” (Wikipédia PT), Supremo Conselho Adonhiramita do Brasil (scab.org.br), Excelso Conselho da Maçonaria Adonhiramita e estudos maçônicos brasileiros sobre a reforma de 1973.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Os 33 Graus do Rito Adonhiramita — material educativo em mapas visuais. Conteúdo público e histórico, sem rituais reservados. Toque em um grau, abra o mapa e marque como estudado para acompanhar seu progresso nesta sessão.</div></footer>
+
+<div class="floatbar" id="floatbar"><span><b id="floatTxt">0/33</b> estudados</span><span class="track"><i id="floatFill"></i></span><a href="#graus">Continuar →</a></div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Mapa do grau"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const CORPOS=[
+ {id:"simbolicos",nome:"Maçonaria Simbólica",range:"1 – 3",corpo:"Lojas Simbólicas (Lojas Azuis)",desc:"A base de tudo: pedra bruta, trabalho e a lenda do Mestre construtor.",color:"var(--c1)",hex:"#c9a86a"},
+ {id:"inefaveis",nome:"Graus Inefáveis",range:"4 – 14",corpo:"Loja de Perfeição",desc:"O aprofundamento da lenda de Hiram: dever, justiça, os Eleitos e a busca da palavra perdida.",color:"var(--c2)",hex:"#8fb0d8"},
+ {id:"capitulares",nome:"Graus Capitulares",range:"15 – 18",corpo:"Capítulo Rosacruz",desc:"Reconstrução do Templo, governo justo e o coração cristão-cavaleiresco do Rosacruz.",color:"var(--c3)",hex:"#d99a8a"},
+ {id:"noaquitas",nome:"Cavaleiros Noaquitas",range:"19 – 21",corpo:"Grande e Ilustre Capítulo dos Cavaleiros Noaquitas",desc:"O corpo que dá identidade ao Adonhiramita: ponte entre mundos, liderança e o juízo prudente de Noé.",color:"var(--c4)",hex:"#8fc48a"},
+ {id:"kadosch",nome:"Conselho Kadosch",range:"22 – 30",corpo:"Ilustre Conselho de Cavaleiros Kadosch",desc:"Os graus cavaleirescos e filosóficos: trabalho, Tabernáculo, misericórdia, verdade e justiça.",color:"var(--c5)",hex:"#b39ddb"},
+ {id:"admin",nome:"Graus Administrativos",range:"31 – 33",corpo:"Preceptório · Prelazia · Congregação Patriarcal",desc:"Não é prêmio: é função. Ensinar (31), corrigir ouvindo (32) e guardar o todo como Patriarca (33).",color:"var(--c6)",hex:"#e8a85c"},
+];
+const D=[
+[1,"Aprendiz Maçom","simbolicos","O começo: calar, observar e desbastar a pedra bruta.","Pedra bruta, avental branco e as três luzes da Loja","Humildade intelectual — ninguém constrói sem antes aprender a escutar.","Aprender antes de opinar","Ouvir mais do que falar nos primeiros meses de qualquer projeto novo."],
+[2,"Companheiro Maçom","simbolicos","A fase do trabalho e do estudo: da pedra bruta à pedra polida.","Letra G, espiga de trigo e os cinco sentidos","O conhecimento se prova na obra, não no título.","Trabalho e aperfeiçoamento","Transformar estudo em entrega concreta, mensurável."],
+[3,"Mestre Maçom","simbolicos","O grau da lenda central: morte simbólica e renascimento.","Acácia, compasso sobre o esquadro e o Templo inacabado","Fidelidade aos princípios mesmo sob pressão — o tema da lenda de Hiram.","Integridade até o fim","Não vender um princípio por conveniência."],
+[4,"Mestre Secreto","inefaveis","O primeiro Alto Grau: o dever cumprido em silêncio.","Chave de marfim e o véu do Santo dos Santos","Dever não precisa de plateia.","Dever silencioso","Fazer o certo quando ninguém está vendo."],
+[5,"Mestre Perfeito","inefaveis","Retidão e memória: honrar quem veio antes.","Círculo com um ponto ao centro","Virtude constante forma caráter.","Constância","Manter o padrão nos dias sem motivação."],
+[6,"Preboste e Juiz","inefaveis","Justiça aplicada com equidade dentro da obra.","Chave de ouro e a balança","Julgar fatos, não pessoas — e com proporção.","Equidade","Decidir ouvindo os dois lados antes de concluir."],
+[7,"Primeiro Eleito · Eleito dos Nove","inefaveis","Zelo na busca da verdade — sem cair na vingança.","Caverna e a estrela flamejante","Zelo sem medida vira fanatismo; a justiça precisa de freio.","Zelo com limite","Defender uma causa sem perder a cabeça."],
+[8,"Segundo Eleito · Eleito de Pérignan","inefaveis","Perseverança: a busca continua além do primeiro impulso.","Continuação alegórica da jornada dos Eleitos","Quem persiste, encontra o que o impulso inicial não alcança.","Perseverança","Continuar depois que o entusiasmo passa."],
+[9,"Terceiro Eleito · Eleito dos Quinze","inefaveis","A verdade, cedo ou tarde, vem à tona.","Alegoria da conclusão da busca dos Eleitos","Mentiras têm prazo; a verdade é paciente.","Verdade paciente","Não forçar atalhos que cobram caro depois."],
+[10,"Aprendiz Escocês · Pequeno Arquiteto","inefaveis","Voltar ao desenho: projetar antes de construir.","Instrumentos do arquiteto e a planta do Templo","Grandes obras começam num projeto humilde e claro.","Planejamento","Desenhar o plano antes de executar."],
+[11,"Companheiro Escocês · Grão-Mestre Arquiteto","inefaveis","Geometria como linguagem da ordem e da beleza.","Compasso, régua e as ordens de arquitetura","Medir duas vezes, cortar uma.","Precisão","Conferir antes de decidir em definitivo."],
+[12,"Mestre Escocês · Grão-Mestre Arquiteto","inefaveis","Dirigir a obra dos outros com responsabilidade.","Planta completa do Templo de Salomão","Liderar é responder pelo todo, não só pela sua parte.","Responsabilidade de dirigir","Assumir o resultado da equipe como seu."],
+[13,"Cavaleiro do Arco Real","inefaveis","Sob o arco, procura-se o que foi perdido.","Arco, abóbada e chave de abóbada","O essencial costuma estar escondido sob camadas de ruína e esquecimento.","Buscar o essencial","Escavar até a causa raiz de um problema."],
+[14,"Grande Eleito · Perfeito e Sublime Maçom","inefaveis","Fecho da Loja de Perfeição: a abóbada sagrada.","Abóbada sagrada e o Delta luminoso","Perfeição aqui é direção, não vaidade: apontar sempre para cima.","Aspiração","Manter um ideal alto sem se achar perfeito."],
+[15,"Cavaleiro do Oriente, da Espada ou da Águia","capitulares","Reconstruir o que foi destruído — com uma mão na espada e outra na obra.","Espada e espátula (trolha), Zorobabel e o retorno do cativeiro","Reconstruir exige coragem e trabalho ao mesmo tempo.","Reconstrução","Recomeçar um projeto defendendo-o enquanto constrói."],
+[16,"Príncipe de Jerusalém","capitulares","Governar a cidade reconstruída com justiça.","Balança e a cidade de Jerusalém","Poder legítimo é o que serve à cidade, não a si mesmo.","Governo justo","Usar autoridade para equilibrar, não para favorecer."],
+[17,"Cavaleiro do Oriente e do Ocidente","capitulares","A ponte entre tradições: Oriente e Ocidente no mesmo símbolo.","Estrela de sete pontas e o livro selado do Apocalipse simbólico","Tradições diferentes podem apontar para a mesma busca.","Tolerância","Ouvir uma visão de mundo diferente sem precisar vencê-la."],
+[18,"Cavaleiro Rosacruz","capitulares","O grau mais conhecido dos Capitulares: fé, esperança e caridade.","Rosa sobre a cruz, pelicano e a águia","O sacrifício por amor ao outro é o centro da alegoria rosacruz.","Fé, Esperança e Caridade","Agir pelo bem de alguém sem esperar retorno."],
+[19,"Grande Pontífice · Sublime Escocês","noaquitas","Pontífice = construtor de pontes: ligar o humano ao ideal.","Ponte, Alfa e Ômega","Ligar mundos separados é uma das tarefas mais altas.","Construir pontes","Aproximar pessoas e áreas que não se falam."],
+[20,"Venerável Mestre · Mestre Ad Vitam","noaquitas","A liderança que não expira com o cargo.","Cajado do pastor e a cadeira do Venerável","Quem lidera pelo exemplo continua mestre sem o título.","Liderança pelo exemplo","Influenciar pelo comportamento, não pelo cargo."],
+[21,"Cavaleiro Noaquita · Cavaleiro Prussiano","noaquitas","O grau-símbolo do rito: Noé, a noite e o juízo prudente.","Lua, torre e o silêncio noturno","Julgar em silêncio e com prudência, como na alegoria de Noé pós-dilúvio.","Prudência","Esperar a água baixar antes de decidir."],
+[22,"Cavaleiro do Real Machado · Príncipe do Líbano","kadosch","O trabalho braçal dignificado: cortar cedros para o Templo.","Machado, cedro do Líbano e a serra","Nenhum trabalho honesto é pequeno se serve a uma obra grande.","Dignidade do trabalho","Respeitar quem faz a parte invisível da obra."],
+[23,"Chefe do Tabernáculo","kadosch","Serviço ao sagrado: ordem, rito e reverência.","Tabernáculo e candelabro de sete braços","Servir bem exige preparo e presença.","Serviço preparado","Preparar-se antes de assumir uma função."],
+[24,"Príncipe do Tabernáculo","kadosch","A hierarquia a serviço do sagrado — não o contrário.","Interior do Tabernáculo e vestes sacerdotais simbólicas","Hierarquia só se justifica quando organiza o serviço.","Hierarquia que serve","Estruturar para facilitar, não para mandar."],
+[25,"Cavaleiro da Serpente de Bronze","kadosch","A cura que vem de olhar de frente para o símbolo.","Serpente de bronze de Moisés no deserto","Encarar o problema é o começo da cura.","Encarar para curar","Nomear o problema em vez de evitá-lo."],
+[26,"Príncipe da Misericórdia · Escocês Trinitário","kadosch","Misericórdia como força, não como fraqueza.","Tríade simbólica e o véu do Templo","Perdoar e reparar valem mais do que punir por punir.","Misericórdia","Corrigir sem humilhar."],
+[27,"Grande Comendador do Templo","kadosch","Comando templário: disciplina a serviço de um ideal.","Cruz do Templo e a comenda","Comandar é, antes de tudo, guardar a missão.","Guardar a missão","Não deixar a rotina apagar o propósito."],
+[28,"Cavaleiro do Sol · Príncipe Adepto","kadosch","A verdade sem véus, como o sol ao meio-dia.","Sol, globo terrestre e os ciclos da natureza","Conhecimento profundo pede estudo da natureza e de si mesmo.","Verdade sem véu","Buscar os fatos antes das narrativas."],
+[29,"Cavaleiro de Santo André","kadosch","Paciência e constância diante da adversidade.","Cruz de Santo André (em X)","Sofrer uma injustiça sem se tornar injusto.","Constância na adversidade","Manter o rumo nos meses difíceis."],
+[30,"Cavaleiro Kadosch","kadosch","Kadosch = 'santo, consagrado' em hebraico: justiça contra a tirania.","Escada mística e a águia de duas cabeças em algumas iconografias públicas","O grau mais dramático do Conselho: combater tirania, ignorância e fanatismo.","Justiça e coragem moral","Posicionar-se contra um abuso mesmo com custo pessoal."],
+[31,"Sublime Iniciado e Grande Preceptor","admin","O topo começa ensinando: preceptor é quem forma os outros.","Livro da doutrina e a cátedra do Preceptor · Insigne Sodalício dos Sublimes Iniciados","Quem chegou ao alto grau se mede pelo que transmite.","Ensinar","Formar alguém para ir além de você."],
+[32,"Prelado Corregedor e Ouvidor Geral","admin","Corrigir — mas primeiro, ouvir. Ouvidor antes de juiz.","Prelazia e Ouvidoria Geral: o bastão e o ouvido atento","Nenhuma correção é justa sem escuta completa.","Ouvir antes de corrigir","Escutar a defesa inteira antes de qualquer decisão."],
+[33,"Patriarca Inspetor Geral","admin","O último grau: guardar o conjunto como Patriarca.","Soberana Congregação Patriarcal — o patriarca como pai da casa, não dono dela","O Grau 33 Adonhiramita é função de guarda e inspeção, não coroa de privilégio.","Guarda e serviço","Cuidar do todo pensando nas próximas gerações."],
+];
+const counts={}; D.forEach(d=>counts[d[2]]=(counts[d[2]]||0)+1);
+const grid=document.getElementById('grid'), chips=document.getElementById('chips'), stairs=document.getElementById('stairs');
+let filter='all', studied=new Set(), current=null;
+function corpo(id){ return CORPOS.find(c=>c.id===id); }
+function goFilter(id){ setFilter(id); document.getElementById('graus').scrollIntoView({behavior:'smooth'}); }
+
+/* hero staircase infographic */
+const hs=document.getElementById('heroStairs');
+CORPOS.forEach(c=>{ const n=counts[c.id]; const row=document.createElement('div'); row.className='hstep';
+  row.innerHTML='<span style="width:52px;font-weight:700;color:#e8cf8f">'+c.range+'</span><span class="bar" data-w="'+Math.max(14,n/11*72)+'" style="background:'+c.hex+';width:14%">'+n+'</span><span class="lbl">'+c.nome+' · '+n+' graus</span>';
+  row.style.cursor='pointer'; row.title='Filtrar: '+c.nome; row.onclick=()=>goFilter(c.id); hs.appendChild(row); });
+
+/* panorama stairs with per-body study meter */
+CORPOS.forEach(c=>{
+  const el=document.createElement('button'); el.className='stair reveal'; el.type='button';
+  el.innerHTML='<div class="range" style="color:'+c.color+'">'+c.range+'</div><div><h3>'+c.nome+'</h3><p>'+c.desc+'</p><div class="meter"><i data-meter="'+c.id+'" style="background:'+c.color+'"></i></div></div><span class="pill">'+c.corpo+'<br><span data-mtxt="'+c.id+'">0/'+counts[c.id]+' estudados</span></span>';
+  el.onclick=()=>goFilter(c.id); stairs.appendChild(el);
+});
+
+/* donut + legend + bars + pyramid */
+(function(){
+  const svg=document.getElementById('donut'), C=2*Math.PI*74; let off=0;
+  let html='<circle cx="100" cy="100" r="74" fill="none" stroke="var(--line)" stroke-width="26"/>';
+  CORPOS.forEach(c=>{ const n=counts[c.id], len=n/33*C;
+    html+='<circle class="seg" data-seg="'+c.id+'" cx="100" cy="100" r="74" stroke="'+c.hex+'" stroke-dasharray="0 '+C+'" data-len="'+len+'" data-off="'+(-off)+'" transform="rotate(-90 100 100)"/>';
+    off+=len; });
+  html+='<text x="100" y="96" text-anchor="middle" class="donut-center" font-size="30">33</text><text x="100" y="118" text-anchor="middle" class="donut-sub" font-size="11">graus · 6 corpos</text>';
+  svg.innerHTML=html;
+  const legend=document.getElementById('legend');
+  CORPOS.forEach(c=>{ const d=document.createElement('div'); d.innerHTML='<span class="dot" style="background:'+c.color+'"></span>'+c.nome+' ('+c.range+')<b>'+counts[c.id]+' · '+Math.round(counts[c.id]/33*100)+'%</b>';
+    d.style.cursor='pointer'; d.onclick=()=>goFilter(c.id); legend.appendChild(d); });
+  const ib=document.getElementById('ibars');
+  CORPOS.forEach(c=>{ const r=document.createElement('div'); r.className='ibar-row';
+    r.innerHTML='<span>'+c.range+'<br><span style="color:var(--muted);font-size:11px">'+c.nome+'</span></span><span class="ibar-track"><span class="ibar-fill" data-fill="'+(counts[c.id]/11*100)+'" style="background:'+c.color+';display:block"></span></span><span class="val">'+counts[c.id]+' graus</span>';
+    r.style.cursor='pointer'; r.onclick=()=>goFilter(c.id); ib.appendChild(r); });
+  const py=document.getElementById('pyramid'); const order=[...CORPOS].reverse(); const widths=[46,58,70,82,92,100];
+  order.forEach((c,i)=>{ const d=document.createElement('div'); d.className='pyr'; d.style.background=c.hex; d.style.width=widths[i]+'%';
+    d.innerHTML='<b>'+c.range+' · '+c.nome+'</b><span>'+counts[c.id]+' graus — toque para filtrar</span>'; d.style.cursor='pointer'; d.onclick=()=>goFilter(c.id); py.appendChild(d); });
+})();
+
+/* chips + cards */
+const chipData=[['all','Todos os 33'],...CORPOS.map(c=>[c.id,c.range+' · '+c.nome])];
+chipData.forEach(([id,label])=>{ const c=CORPOS.find(x=>x.id===id);
+  const b=document.createElement('button'); b.className='chip'; b.innerHTML=(c?'<span class="dot" style="background:'+c.color+'"></span>':'')+label;
+  b.setAttribute('aria-pressed', id==='all'); b.onclick=()=>setFilter(id); b.dataset.id=id; chips.appendChild(b); });
+function setFilter(id){ filter=id; document.querySelectorAll('.chip').forEach(ch=>ch.setAttribute('aria-pressed', ch.dataset.id===id)); render(); }
+function updateProgress(){
+  const n=studied.size, pct=Math.round(n/33*100);
+  document.getElementById('progress').textContent=n+' de 33 estudados';
+  document.getElementById('progressPct').textContent=pct+'% da jornada';
+  document.getElementById('ringFg').style.strokeDashoffset=(131.9*(1-n/33)).toFixed(1);
+  document.getElementById('pbarFill').style.width=pct+'%';
+  document.getElementById('floatTxt').textContent=n+'/33';
+  document.getElementById('floatFill').style.width=pct+'%';
+  CORPOS.forEach(c=>{ const total=counts[c.id]; const done=D.filter(d=>d[2]===c.id&&studied.has(d[0])).length;
+    const m=document.querySelector('[data-meter="'+c.id+'"]'); if(m) m.style.width=(done/total*100)+'%';
+    const t=document.querySelector('[data-mtxt="'+c.id+'"]'); if(t) t.textContent=done+'/'+total+' estudados'; });
+}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  grid.innerHTML=''; let n=0;
+  D.forEach(d=>{ const [num,nome,cor,ess,simb,filo,conc,vida]=d;
+    if(filter!=='all' && cor!==filter) return;
+    if(q && !(String(num)===q || nome.toLowerCase().includes(q) || ess.toLowerCase().includes(q) || conc.toLowerCase().includes(q))) return;
+    n++; const c=corpo(cor);
+    const card=document.createElement('button'); card.className='card'; card.type='button'; card.style.setProperty('--cc',c.color);
+    card.innerHTML='<div class="card-top"><span class="gnum" style="color:'+c.color+'">'+String(num).padStart(2,'0')+'</span><span class="gbody">'+c.corpo+'<br>'+c.range+'</span></div><h3>'+nome+'</h3><p>'+ess+'</p><span class="concept">◆ '+conc+'</span><div class="card-foot"><span class="'+(studied.has(num)?'done':'')+'">'+(studied.has(num)?'✓ Estudado':'Não estudado')+'</span><span class="open">Abrir mapa →</span></div>';
+    card.onclick=()=>openDegree(d); grid.appendChild(card); });
+  document.getElementById('empty').style.display=n?'none':'block';
+  updateProgress();
+}
+function openDegree(d){
+  current=d; const [num,nome,cor,ess,simb,filo,conc,vida]=d; const c=corpo(cor);
+  const idx=D.indexOf(d); const prev=D[idx-1], next=D[idx+1];
+  document.getElementById('sheet').innerHTML=
+    '<div class="handle"></div><div class="sheet-head"><div><div class="kicker">Grau '+num+' · '+c.nome+'</div><h2 style="font-size:clamp(24px,5vw,30px)">'+nome+'</h2><p style="color:var(--muted);margin:6px 0 0">'+c.corpo+' — graus '+c.range+'</p></div><button class="close" onclick="closeSheet()" aria-label="Fechar">✕</button></div>'
+    +'<div class="mindmap"><div class="center"><div class="sans" style="font-size:11px;letter-spacing:.18em;font-weight:700">MAPA VISUAL · CENTRO</div><h3>'+ess+'</h3><p>Conceito-chave: <b>'+conc+'</b></p></div>'
+    +'<div class="branch"><h4>◆ Símbolos públicos</h4><p>'+simb+'</p></div>'
+    +'<div class="branch"><h4>◆ Filosofia e ensinamentos</h4><p>'+filo+'</p></div>'
+    +'<div class="branch"><h4>◆ Posição na jornada</h4><p>'+c.desc+'</p></div>'
+    +'<div class="branch"><h4>◆ Para a vida real</h4><p>'+vida+'</p></div></div>'
+    +'<button class="mark '+(studied.has(num)?'done':'')+'" onclick="toggleStudied('+num+')">'+(studied.has(num)?'✓ Marcado como estudado — tocar para desmarcar':'Marcar este grau como estudado')+'</button>'
+    +'<div class="navrow">'+(prev?'<button onclick="openDegree(D['+(idx-1)+'])">← Grau '+prev[0]+'</button>':'<button disabled style="opacity:.4">← Início</button>')+(next?'<button onclick="openDegree(D['+(idx+1)+'])">Grau '+next[0]+' →</button>':'<button disabled style="opacity:.4">Fim →</button>')+'</div>'
+    +'<p class="sans" style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">Conteúdo educativo público. Sem rituais, senhas ou sinais reservados.</p>';
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('sheet').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){ document.getElementById('overlay').classList.remove('open'); document.body.style.overflow=''; }
+function toggleStudied(num){ studied.has(num)?studied.delete(num):studied.add(num); render(); if(current) openDegree(current); }
+document.getElementById('overlay').addEventListener('click',e=>{ if(e.target.id==='overlay') closeSheet(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+document.getElementById('q').addEventListener('input',render);
+
+/* reveal + animated infographics + counters */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateCount(el){ const target=+el.dataset.count; if(reduce){ el.textContent=target; return; }
+  const t0=performance.now(); (function step(t){ const p=Math.min(1,(t-t0)/1100); el.textContent=Math.round(target*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); })(t0); }
+const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  if(e.target.id==='infografico'||e.target.querySelector&&e.target.querySelector('.seg')){
+    document.querySelectorAll('.seg').forEach(s=>{ s.setAttribute('stroke-dasharray', s.dataset.len+' '+(2*Math.PI*74 - s.dataset.len)); s.setAttribute('stroke-dashoffset', s.dataset.off); });
+    document.querySelectorAll('.ibar-fill').forEach(f=>f.style.width=f.dataset.fill+'%');
+  }
+ }); },{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('[data-count]').forEach(animateCount);
+  document.querySelectorAll('.hstep .bar').forEach(b=>b.style.width=b.dataset.w+'%'); io2.disconnect(); } }); },{threshold:.3});
+io2.observe(document.querySelector('.hero'));
+if(reduce){ document.querySelectorAll('.seg').forEach(s=>{ s.setAttribute('stroke-dasharray', s.dataset.len+' '+(2*Math.PI*74 - s.dataset.len)); s.setAttribute('stroke-dashoffset', s.dataset.off); }); document.querySelectorAll('.ibar-fill').forEach(f=>f.style.width=f.dataset.fill+'%'); document.querySelectorAll('.hstep .bar').forEach(b=>b.style.width=b.dataset.w+'%'); }
+
+/* Git helpers */
+const repoInput=document.getElementById('repoUrl'), gitPre=document.getElementById('gitCmds');
+function gitText(){ const url=(repoInput.value.trim()||'https://github.com/seu-usuario/os-33-graus-adonhiramita.git');
+  return 'git init\ngit add index.html\ngit commit -m "Os 33 Graus do Rito Adonhiramita — mapas visuais"\ngit branch -M main\ngit remote add origin '+url+'\ngit push -u origin main'; }
+repoInput.addEventListener('input',()=>{ gitPre.textContent=gitText(); document.getElementById('copyMsg').textContent=''; });
+document.getElementById('copyGit').addEventListener('click',async()=>{ const msg=document.getElementById('copyMsg');
+  try{ await navigator.clipboard.writeText(gitText()); msg.textContent='✓ Comandos copiados.'; }
+  catch(err){ const ta=document.createElement('textarea'); ta.value=gitText(); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); msg.textContent='✓ Comandos copiados.'; } });
+document.getElementById('dlBtn').addEventListener('click',()=>{ const html='<!doctype html>\n'+document.documentElement.outerHTML;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download='index.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); });
+render();
+</script>
+</body>
+</html>
