@@ -15,11 +15,12 @@
   --gold:#c9a86a; --gold2:#e8cf8f; --line:#3d3423;
   --c1:#c9a86a; --c2:#8fb0d8; --c3:#d99a8a; --c4:#8fc48a; --c5:#b39ddb; --c6:#e8a85c;
   --bottom-padding:76px;
+  --nav-h:60px;
 }
 @media (prefers-color-scheme: light){
   :root{ --bg:#f4eee0; --bg2:#efe6d0; --card:#fffaf0; --card2:#f7efdb; --ink:#211a0f; --muted:#5c4f35; --faint:#7a6c4e; --line:#ddd0af; --c2:#3f6ea8; --c3:#a34a3a; --c4:#3f7a3a; --c5:#6a4fa3; --c6:#a35f14; }
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 10px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Crimson Pro",Georgia,serif;font-size:19px;line-height:1.55;padding-bottom:var(--bottom-padding);overflow-x:hidden}
 .sans{font-family:Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.02em;line-height:1.08;margin:0}
@@ -99,7 +100,7 @@ section{padding:48px 0}
 .block .num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#171207;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;margin-bottom:12px}
 .block h3{font-size:17px;margin-bottom:6px}.block p{margin:0;color:var(--muted);font-size:16px}
 /* CONTROLS */
-.controls{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
+.controls{position:sticky;top:var(--nav-h);z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
 .controls-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .search{flex:1;min-width:min(100%,240px)}
 .search input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;min-height:48px;margin-top:6px}
@@ -227,7 +228,7 @@ details p{color:var(--muted)}
 footer{padding:36px 0 20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 /* floating progress — mobile first, safe-area aware */
 .floatbar{position:fixed;left:12px;right:12px;bottom:max(env(safe-area-inset-bottom,0px),12px);z-index:40;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:9px 9px 9px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Inter,sans-serif;font-size:13px}
-@media(max-width:640px){.topnav-in{flex-wrap:wrap;overflow-x:visible}.symbols svg{width:40px;height:40px}.symbols{margin:14px 0 2px}.counters{margin-top:18px}.cta{margin-top:16px}.cta .btn{padding:11px 12px;font-size:14px}.byline{border-radius:16px}}
+@media(max-width:640px){.symbols svg{width:40px;height:40px}.symbols{margin:14px 0 2px}.counters{margin-top:18px}.cta{margin-top:16px}.cta .btn{padding:11px 12px;font-size:14px}.byline{border-radius:16px}}
 .floatbar .track{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
 .floatbar .track i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s ease}
 .floatbar a{background:var(--gold);color:#171207;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 14px;white-space:nowrap}
@@ -326,6 +327,7 @@ footer{padding:36px 0 20px;border-top:1px solid var(--line);color:var(--muted);f
   </div>
 </div></section>
 
+<div class="degzone">
 <div class="controls" id="graus"><div class="wrap">
   <div class="controls-row">
     <label class="search"><span class="sans" style="font-size:12px;font-weight:700;letter-spacing:.12em">BUSCAR GRAU</span><input id="q" type="search" placeholder="Ex.: Kadosh, Rosacruz, Noaquita, 18…" autocomplete="off"></label>
@@ -342,6 +344,7 @@ footer{padding:36px 0 20px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="grid" id="grid"></div>
   <p id="empty" style="display:none;color:var(--muted);text-align:center;padding:30px">Nenhum grau encontrado. Tente outro termo ou limpe o filtro.</p>
 </div></section>
+</div>
 
 <section id="historia"><div class="wrap">
   <div class="sec-head reveal"><div class="kicker">História · Infográfico</div><h2>De 12 para 33 graus</h2><p>Quase 250 anos separam os primeiros catecismos da estrutura atual brasileira.</p></div>
@@ -650,6 +653,10 @@ document.getElementById('copyGit').addEventListener('click',async()=>{ const msg
   catch(err){ const ta=document.createElement('textarea'); ta.value=gitText(); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); msg.textContent='✓ Comandos copiados.'; } });
 document.getElementById('dlBtn').addEventListener('click',()=>{ const html='<!doctype html>\n'+document.documentElement.outerHTML;
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download='index.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); });
+
+/* keep sticky offsets matched to the real top-menu height at any width */
+function setNavH(){ var n=document.querySelector('.topnav'); if(n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight+'px'); }
+setNavH(); window.addEventListener('resize',setNavH); window.addEventListener('orientationchange',setNavH);
 render();
 </script>
 </body>
